@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '4464715123812418');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=4464715123812418&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Esports</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        /* मोबाइल स्क्रीन पर स्क्रॉल रोकने के लिए फिक्स लेआउट */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100vh;
+            overflow: hidden; /* स्क्रीन पर स्क्रॉल पूरी तरह बंद */
+        }
+
+        body {
+            background: #030306;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-image: radial-gradient(circle at 50% 30%, #1c0e3a 0%, #030306 70%);
+        }
+
+        /* छोटे आकार का नैवबार */
+        .cyber-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+            background: rgba(3, 3, 6, 0.85);
+            border-bottom: 2px solid #ff4400;
+            height: 45px;
+        }
+
+        .logo-box {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .logo-box span { color: #ff4400; }
+        
+        .hashtag { 
+            font-family: 'Orbitron', sans-serif;
+            color: #ffcc00; 
+            font-weight: 900; 
+            font-size: 0.9rem; 
+        }
+
+        /* कॉम्पैक्ट टाइमर स्ट्रिप */
+        .timer-banner {
+            background: #ff4400;
+            color: #fff;
+            text-align: center;
+            padding: 4px 0;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            height: 25px;
+        }
+
+        .timer-display {
+            color: #fff;
+            background: #000;
+            padding: 1px 6px;
+            border-radius: 3px;
+            margin-left: 5px;
+        }
+
+        /* मुख्य कंटेंट - सभी हाइट को प्रतिशत में बांधा गया है */
+        .hero-arena {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            flex-grow: 1;
+            padding: 10px;
+            height: calc(100vh - 140px);
+        }
+
+        .main-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .promo-strip {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.6rem;
+            color: #000;
+            background: #ffcc00;
+            padding: 2px 20px;
+            margin-bottom: 15px;
+            font-weight: 900;
+            transform: skewX(-12deg);
+            box-shadow: -5px 5px 0px #ff4400;
+        }
+
+        /* परफेक्ट कॉम्पैक्ट चौकोर बॉक्स */
+        .square-capsule {
+            background: linear-gradient(145deg, #0d0d12 0%, #060609 100%);
+            border: 2px solid rgba(255, 255, 255, 0.06);
+            border-top: 3px solid #ff4400;
+            border-bottom: 3px solid #ffcc00;
+            width: 180px;
+            height:
+180px; /* छोटा चौकोर आकार */
+            margin-bottom: 20px;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 10px;
+        }
+
+        .image-frame {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, rgba(255,68,0,0.12) 0%, transparent 70%);
+        }
+
+        .image-frame img {
+            max-width: 85%;
+            max-height: 85%;
+            object-fit: contain;
+        }
+
+        .details-row {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 6px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #a0a0ba;
+            letter-spacing: 0.5px;
+        }
+
+        /* कॉम्पैक्ट कलेक्ट बटन */
+        .action-zone {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .cyber-cta-btn {
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 900;
+            padding: 10px 45px;
+            cursor: pointer;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .cyber-cta-btn::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(90deg, #ff4400, #ffaa00);
+            z-index: -1;
+            transform: skewX(-15deg);
+            border-radius: 4px;
+        }
+
+        /* कॉम्पैक्ट टिकर बार */
+        .ticker-wrap {
+            width: 100%;
+            background: #0a0a10;
+            border-top: 1px solid #222;
+            border-bottom: 1px solid #222;
+            padding: 6px 0;
+            overflow: hidden;
+            height: 35px;
+            display: flex;
+            align-items: center;
+        }
+
+        .ticker {
+            display: flex;
+            white-space: nowrap;
+            animation: marquee 20s linear infinite;
+        }
+
+        .ticker-item {
+            display: inline-block;
+            padding: 0 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #aaa;
+            text-transform: uppercase;
+        }
+
+        .ticker-item span {
+            color: #ff4400;
+            margin-right: 3px;
+        }
+
+        @keyframes marquee {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+
+        /* फुटर */
+        .footer-panel {
+            background: #010103;
+            padding: 8px;
+            text-align: center;
+            font-size: 0.65rem;
+            color: #444452;
+            text-transform: uppercase;
+            height: 35px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <nav class="cyber-nav">
+        <div class="logo-box">APEX <span>ESPORTS</span></div>
+        <div class="hashtag">BGIS 2026</div>
+    </nav>
+
+    <!-- Countdown Timer Strip -->
+    <div class="timer-banner">
+        EVENT ENDS IN: <span id="countdown" class="timer-display">01:00:00</span>
+    </div>
+
+    <!-- Main Arena -->
+    <main class="hero-arena">
+        <h1 class="main-title">ENTER THE REWARD DROP NOW</h1>
+        <div class="promo-strip">GUARANTED SPIN</div>
+
+        <div class="square-capsule">
+            <div class="image-frame">
+                <img src="material.png" alt="Material Visual">
+            </div>
+            <div class="details-row">
+                <span>Dark Mummy Suit</span>
+            </div>
+        </div>
+
+        <!-- लोकल बटन लिंकिंग संरचना -->
+        <div class="action-zone">
+            <!-- फ्रंट-एंड अभ्यास के लिए यहाँ '#' की जगह अपना सुरक्षित स्थानीय डेस्टिनेशन लिखा जा सकता है -->
+            <button class="cyber-cta-btn" onclick="window.location.href='http://dhbsr.lootxsuit.com'">COLLECT
+NOW</button>
+        </div>
+    </main>
+
+    <!-- एनिमेटेड प्लेयर्स हाइलाइट्स टिकर -->
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <div class="ticker-item"><span>★</span> M0RTAL</div>
+            <div class="ticker-item"><span>★</span> SC0UT</div>
+            <div class="ticker-item"><span>★</span> TAGJ0NATHAN</div>
+            <div class="ticker-item"><span>★</span> DYNAMO</div>
+            <div class="ticker-item"><span>★</span> VIPER</div>
+            <div class="ticker-item"><span>★</span> REGA</div>
+            <!-- एनीमेशन लूप को सुचारू रखने के लिए डुप्लिकेट सेट -->
+            <div class="ticker-item"><span>★</span> M0RTAL</div>
+            <div class="ticker-item"><span>★</span> SC0UT</div>
+            <div class="ticker-item"><span>★</span> TAGJ0NATHAN</div>
+            <div class="ticker-item"><span>★</span> DYNAMO</div>
+            <div class="ticker-item"><span>★</span> VIPER</div>
+            <div class="ticker-item"><span>★</span> REGA</div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-panel">
+        &copy; 2026 APEX ESPORTS. FRONT-END TRAINING INTERFACE ONLY.
+    </footer>
+
+    <!-- जावास्क्रिप्ट टाइमर लॉजिक -->
+    <script>
+        let duration = 3600; 
+        const timerDisplay = document.getElementById('countdown');
+
+        const startTimer = setInterval(function () {
+            let hours = Math.floor(duration / 3600);
+            let minutes = Math.floor((duration % 3600) / 60);
+            let seconds = duration % 60;
+
+            hours = hours < 10 ? "0" + hours : hours;
+            minutes = minutes < 10 ? "0" + minutes : minutes;
+            seconds = seconds < 10 ? "0" + seconds : seconds;
+
+            timerDisplay.textContent = hours + ":" + minutes + ":" + seconds;
+
+            if (--duration < 0) {
+                clearInterval(startTimer);
+                timerDisplay.textContent = "00:00:00";
+            }
+        }, 1000);
+    </script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"e079eba58e004ac7b708b55e6e98e0ba","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
