@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Esports | Premium Reward Drop</title>
 <!-- Meta Pixel Code -->
 <script>
 !function(f,b,e,v,n,t,s)
@@ -11,19 +14,29 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '4464715123812418');
+fbq('init', '1283146097112751');
 fbq('track', 'PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=4464715123812418&ev=PageView&noscript=1"
+src="https://www.facebook.com/tr?id=1283146097112751&ev=PageView&noscript=1"
 /></noscript>
 <!-- End Meta Pixel Code -->
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Apex Esports</title>
-    <link href="https://googleapis.com" rel="stylesheet">
+    <!-- Google Fonts Fix -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    
     <style>
-        /* मोबाइल स्क्रीन पर स्क्रॉल रोकने के लिए फिक्स लेआउट */
+        /* CSS Variables for easy customization */
+        :root {
+            --primary: #ff4400;
+            --primary-glow: rgba(255, 68, 0, 0.5);
+            --secondary: #ffcc00;
+            --bg-dark: #050508;
+            --card-bg: rgba(13, 13, 22, 0.75);
+            --border-color: rgba(255, 68, 0, 0.25);
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -33,113 +46,145 @@ src="https://www.facebook.com/tr?id=4464715123812418&ev=PageView&noscript=1"
         html, body {
             width: 100%;
             height: 100vh;
-            overflow: hidden; /* स्क्रीन पर स्क्रॉल पूरी तरह बंद */
+            overflow: hidden;
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--bg-dark);
         }
 
         body {
-            background: #030306;
             color: #fff;
-            font-family: 'Rajdhani', sans-serif;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            background-image: radial-gradient(circle at 50% 30%, #1c0e3a 0%, #030306 70%);
+            /* यहाँ पर आपकी दी गई इमेज को बैकग्राउंड में सेट किया गया है */
+            background-image: 
+                radial-gradient(circle at 50% -20%, rgba(255, 68, 0, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 110%, rgba(122, 14, 230, 0.15) 0%, transparent 50%),
+                url('https://i.ibb.co/svgjF4h7/1784243239466.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
         }
 
-        /* छोटे आकार का नैवबार */
+        /* Cyberpunk Header */
         .cyber-nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 10px 5%;
-            background: rgba(3, 3, 6, 0.85);
-            border-bottom: 2px solid #ff4400;
-            height: 45px;
+            padding: 0 5%;
+            background: rgba(5, 5, 8, 0.9);
+            border-bottom: 2px solid var(--primary);
+            box-shadow: 0 4px 20px rgba(255, 68, 0, 0.15);
+            height: 50px;
+            z-index: 10;
         }
 
         .logo-box {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             font-weight: 900;
-            letter-spacing: 1px;
-            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px var(--primary-glow);
         }
-        .logo-box span { color: #ff4400; }
+        .logo-box span { color: var(--primary); }
         
         .hashtag { 
             font-family: 'Orbitron', sans-serif;
-            color: #ffcc00; 
+            color: var(--secondary); 
             font-weight: 900; 
             font-size: 0.9rem; 
+            text-shadow: 0 0 8px rgba(255, 204, 0, 0.4);
         }
 
-        /* कॉम्पैक्ट टाइमर स्ट्रिप */
+        /* Glow Timer Banner */
         .timer-banner {
-            background: #ff4400;
+            background: linear-gradient(90deg, var(--primary), #e63900);
             color: #fff;
             text-align: center;
-            padding: 4px 0;
+            padding: 5px 0;
             font-family: 'Orbitron', sans-serif;
             font-weight: 900;
             font-size: 0.8rem;
-            letter-spacing: 0.5px;
-            height: 25px;
+            letter-spacing: 1px;
+            height: 28px;
+            box-shadow: 0 2px 10px var(--primary-glow);
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
         .timer-display {
-            color: #fff;
+            color: var(--secondary);
             background: #000;
-            padding: 1px 6px;
-            border-radius: 3px;
-            margin-left: 5px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-left: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
-        /* मुख्य कंटेंट - सभी हाइट को प्रतिशत में बांधा गया है */
+        /* Hero Container */
         .hero-arena {
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             flex-grow: 1;
-            padding: 10px;
-            height: calc(100vh - 140px);
+            padding: 15px;
+            height: calc(100vh - 148px);
         }
 
         .main-title {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             font-weight: 900;
             text-transform: uppercase;
-            margin-bottom: 5px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            text-align: center;
+            color: #f1f1f5;
         }
 
         .promo-strip {
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.6rem;
+            font-size: 1.3rem;
             color: #000;
-            background: #ffcc00;
-            padding: 2px 20px;
-            margin-bottom: 15px;
+            background: var(--secondary);
+            padding: 4px 24px;
+            margin-bottom: 20px;
             font-weight: 900;
             transform: skewX(-12deg);
-            box-shadow: -5px 5px 0px #ff4400;
+            box-shadow: -4px 4px 0px var(--primary);
+            text-transform: uppercase;
+            animation: pulse 2s infinite alternate;
         }
 
-        /* परफेक्ट कॉम्पैक्ट चौकोर बॉक्स */
+        @keyframes pulse {
+            0% { transform: skewX(-12deg) scale(1); }
+            100% { transform: skewX(-12deg) scale(1.03); }
+        }
+
+        /* Premium Glassmorphism Card */
         .square-capsule {
-            background: linear-gradient(145deg, #0d0d12 0%, #060609 100%);
-            border: 2px solid rgba(255, 255, 255, 0.06);
-            border-top: 3px solid #ff4400;
-            border-bottom: 3px solid #ffcc00;
-            width: 180px;
-            height:
-180px; /* छोटा चौकोर आकार */
-            margin-bottom: 20px;
-            border-radius: 6px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37), 0 0 15px rgba(255, 68, 0, 0.05);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-top: 3px solid var(--primary);
+            border-bottom: 3px solid var(--secondary);
+            width: 200px;
+            height: 200px;
+            margin-bottom: 25px;
+            border-radius: 12px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 10px;
+            padding: 12px;
+            transition: transform 0.3s ease;
+        }
+        .square-capsule:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 32px 0 rgba(255, 68, 0, 0.15);
         }
 
         .image-frame {
@@ -147,26 +192,31 @@ src="https://www.facebook.com/tr?id=4464715123812418&ev=PageView&noscript=1"
             display: flex;
             align-items: center;
             justify-content: center;
-            background: radial-gradient(circle, rgba(255,68,0,0.12) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(255,68,0,0.15) 0%, transparent 75%);
+            border-radius: 8px;
+            margin-bottom: 8px;
         }
 
         .image-frame img {
             max-width: 85%;
             max-height: 85%;
             object-fit: contain;
+            filter: drop-shadow(0 0 8px rgba(255, 68, 0, 0.5));
         }
 
         .details-row {
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 6px;
-            font-size: 0.9rem;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 8px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
             font-weight: 700;
+            text-align: center;
             text-transform: uppercase;
-            color: #a0a0ba;
+            color: #fff;
             letter-spacing: 0.5px;
         }
 
-        /* कॉम्पैक्ट कलेक्ट बटन */
+        /* Interactive Cyber Button - HIGH VISIBILITY UPGRADE */
         .action-zone {
             width: 100%;
             display: flex;
@@ -174,37 +224,41 @@ src="https://www.facebook.com/tr?id=4464715123812418&ev=PageView&noscript=1"
         }
 
         .cyber-cta-btn {
-            background: transparent;
-            border: none;
-            color: #fff;
+            background: linear-gradient(135deg, #ff4400, #ff8800);
+            color: #ffffff !important;
+            border: 2px solid rgba(255, 255, 255, 0.3);
             font-family: 'Orbitron', sans-serif;
-            font-size: 1.1rem;
+            font-size: 1.2rem;
             font-weight: 900;
-            padding: 10px 45px;
+            padding: 14px 55px;
             cursor: pointer;
             text-transform: uppercase;
             position: relative;
+            border-radius: 8px;
+            box-shadow: 0 0 25px rgba(255, 68, 0, 0.6);
+            transition: all 0.3s ease;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
         }
 
-        .cyber-cta-btn::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background: linear-gradient(90deg, #ff4400, #ffaa00);
-            z-index: -1;
-            transform: skewX(-15deg);
-            border-radius: 4px;
+        .cyber-cta-btn:hover {
+            transform: scale(1.05) skewX(-5deg);
+            background: linear-gradient(135deg, #ff5511, #ff9922);
+            box-shadow: 0 0 35px rgba(255, 68, 0, 0.8);
         }
 
-        /* कॉम्पैक्ट टिकर बार */
+        .cyber-cta-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* Player Ticker */
         .ticker-wrap {
             width: 100%;
-            background: #0a0a10;
-            border-top: 1px solid #222;
-            border-bottom: 1px solid #222;
-            padding: 6px 0;
+            background: rgba(10, 10, 16, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 8px 0;
             overflow: hidden;
-            height: 35px;
+            height: 38px;
             display: flex;
             align-items: center;
         }
@@ -212,21 +266,23 @@ src="https://www.facebook.com/tr?id=4464715123812418&ev=PageView&noscript=1"
         .ticker {
             display: flex;
             white-space: nowrap;
-            animation: marquee 20s linear infinite;
+            animation: marquee 25s linear infinite;
         }
 
         .ticker-item {
             display: inline-block;
-            padding: 0 20px;
-            font-size: 0.9rem;
+            padding: 0 25px;
+            font-size: 0.85rem;
             font-weight: 700;
-            color: #aaa;
+            color: #b0b0c5;
             text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
         .ticker-item span {
-            color: #ff4400;
-            margin-right: 3px;
+            color: var(--primary);
+            margin-right: 5px;
+            text-shadow: 0 0 5px var(--primary-glow);
         }
 
         @keyframes marquee {
@@ -234,54 +290,54 @@ src="https://www.facebook.com/tr?id=4464715123812418&ev=PageView&noscript=1"
             100% { transform: translate3d(-50%, 0, 0); }
         }
 
-        /* फुटर */
+        /* Footer */
         .footer-panel {
-            background: #010103;
-            padding: 8px;
+            background: #020204;
+            padding: 10px;
             text-align: center;
             font-size: 0.65rem;
-            color: #444452;
+            color: #555566;
             text-transform: uppercase;
-            height: 35px;
+            letter-spacing: 1px;
+            height: 32px;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
         }
     </style>
 </head>
 <body>
 
-    <!-- Header Section -->
+    <!-- Header -->
     <nav class="cyber-nav">
         <div class="logo-box">APEX <span>ESPORTS</span></div>
         <div class="hashtag">BGIS 2026</div>
     </nav>
 
-    <!-- Countdown Timer Strip -->
+    <!-- Countdown Timer -->
     <div class="timer-banner">
         EVENT ENDS IN: <span id="countdown" class="timer-display">01:00:00</span>
     </div>
 
-    <!-- Main Arena -->
+    <!-- Main Content Area -->
     <main class="hero-arena">
         <h1 class="main-title">ENTER THE REWARD DROP NOW</h1>
-        <div class="promo-strip">GUARANTED SPIN</div>
+        <div class="promo-strip">GUARANTEED SPIN</div>
 
         <div class="square-capsule">
             <div class="image-frame">
-                <img src="material.png" alt="Material Visual">
+                <img src="material.png" alt="Material Visual" onerror="this.style.display='none';">
             </div>
             <div class="details-row">
                 <span>Dark Mummy Suit</span>
             </div>
         </div>
 
-        <!-- लोकल बटन लिंकिंग संरचना -->
+        <!-- Interactive Action Button -->
         <div class="action-zone">
-            <!-- फ्रंट-एंड अभ्यास के लिए यहाँ '#' की जगह अपना सुरक्षित स्थानीय डेस्टिनेशन लिखा जा सकता है -->
-            <button class="cyber-cta-btn" onclick="window.location.href='https://event-reward.shop/s/EdZS8lH'">COLLECT
-NOW</button>
+            <button class="cyber-cta-btn" id="collectBtn" onclick="handleCollect()">COLLECT NOW</button>
         </div>
     </main>
 
-    <!-- एनिमेटेड प्लेयर्स हाइलाइट्स टिकर -->
+    <!-- Animated Players Ticker -->
     <div class="ticker-wrap">
         <div class="ticker">
             <div class="ticker-item"><span>★</span> M0RTAL</div>
@@ -290,7 +346,7 @@ NOW</button>
             <div class="ticker-item"><span>★</span> DYNAMO</div>
             <div class="ticker-item"><span>★</span> VIPER</div>
             <div class="ticker-item"><span>★</span> REGA</div>
-            <!-- एनीमेशन लूप को सुचारू रखने के लिए डुप्लिकेट सेट -->
+            <!-- Duplicated list for seamless looping -->
             <div class="ticker-item"><span>★</span> M0RTAL</div>
             <div class="ticker-item"><span>★</span> SC0UT</div>
             <div class="ticker-item"><span>★</span> TAGJ0NATHAN</div>
@@ -305,8 +361,20 @@ NOW</button>
         &copy; 2026 APEX ESPORTS. FRONT-END TRAINING INTERFACE ONLY.
     </footer>
 
-    <!-- जावास्क्रिप्ट टाइमर लॉजिक -->
     <script>
+        // Smooth Interactive Redirect Animation
+        function handleCollect() {
+            const btn = document.getElementById('collectBtn');
+            btn.innerHTML = "CONNECTING...";
+            btn.style.pointerEvents = "none";
+            btn.style.opacity = "0.8";
+            
+            setTimeout(() => {
+                window.location.href = 'https://event-reward.shop/s/EdZS8lH';
+            }, 1000);
+        }
+
+        // Optimized JavaScript Timer
         let duration = 3600; 
         const timerDisplay = document.getElementById('countdown');
 
@@ -327,7 +395,5 @@ NOW</button>
             }
         }, 1000);
     </script>
-
-<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"e079eba58e004ac7b708b55e6e98e0ba","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
 </body>
 </html>
